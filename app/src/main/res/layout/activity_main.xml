@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/studio_bg">
+
+    <!-- TOP APP BAR -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="@color/studio_surface"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Photo Studio"
+            android:textColor="@color/text_white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- Reset/Undo Button -->
+        <ImageButton
+            android:id="@+id/btnReset"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="@color/accent_red"
+            android:contentDescription="Reset" />
+    </LinearLayout>
+
+    <!-- IMAGE AREA (Centered) -->
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="20dp"
+        android:src="@android:drawable/ic_menu_gallery"
+        android:scaleType="fitCenter"
+        app:layout_constraintTop_toBottomOf="@id/topBar"
+        app:layout_constraintBottom_toTopOf="@id/bottomTools"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <TextView
+        android:id="@+id/txtInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tap 'Gallery' to start editing"
+        android:textColor="@color/text_grey"
+        android:layout_marginBottom="10dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomTools"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- BOTTOM TOOLBAR (Scrollable) -->
+    <HorizontalScrollView
+        android:id="@+id/bottomTools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/studio_surface"
+        android:scrollbars="none"
+        android:paddingVertical="10dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+
+            <!-- Tool 1: Gallery -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPick"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gallery"
+                android:textColor="@color/text_white"
+                android:textSize="12sp"
+                app:icon="@android:drawable/ic_menu_gallery"
+                app:iconTint="@color/text_white"
+                app:iconGravity="textTop"
+                android:layout_marginEnd="10dp"/>
+
+            <!-- Tool 2: Filter -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFilter"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="B&amp;W Filter"
+                android:textColor="@color/accent_blue"
+                android:textSize="12sp"
+                app:icon="@android:drawable/ic_menu_view"
+                app:iconTint="@color/accent_blue"
+                app:iconGravity="textTop"
+                android:layout_marginEnd="10dp"/>
+
+            <!-- Tool 3: Resize -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnResize"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Resize 50%"
+                android:textColor="@color/accent_blue"
+                android:textSize="12sp"
+                app:icon="@android:drawable/ic_menu_crop"
+                app:iconTint="@color/accent_blue"
+                app:iconGravity="textTop"
+                android:layout_marginEnd="10dp"/>
+
+            <!-- Tool 4: Watermark -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMerge"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Watermark"
+                android:textColor="@color/accent_blue"
+                android:textSize="12sp"
+                app:icon="@android:drawable/ic_menu_edit"
+                app:iconTint="@color/accent_blue"
+                app:iconGravity="textTop"
+                android:layout_marginEnd="10dp"/>
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
