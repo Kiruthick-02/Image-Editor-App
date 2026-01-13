@@ -2,7 +2,6 @@ package com.example.ex_06;
 
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
@@ -29,14 +28,13 @@ public class MainActivity extends AppCompatActivity {
     ImageView imageView;
     TextView txtInfo;
     Bitmap originalBitmap, currentBitmap;
-    View parentLayout; // For Snackbar
+    View parentLayout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Bind Views
         imageView = findViewById(R.id.imageView);
         txtInfo = findViewById(R.id.txtInfo);
         parentLayout = findViewById(android.R.id.content);
@@ -44,33 +42,27 @@ public class MainActivity extends AppCompatActivity {
         MaterialButton btnPick = findViewById(R.id.btnPick);
         MaterialButton btnFilter = findViewById(R.id.btnFilter);
         MaterialButton btnResize = findViewById(R.id.btnResize);
-        MaterialButton btnMerge = findViewById(R.id.btnMerge);
+        MaterialButton btnCrop = findViewById(R.id.btnCrop);
         ImageButton btnReset = findViewById(R.id.btnReset);
 
-        // 1. Pick Image
         btnPick.setOnClickListener(v -> openGallery());
 
-        // 2. Filter (Grayscale)
         btnFilter.setOnClickListener(v -> {
             if (checkBitmap()) applyGrayscale();
         });
 
-        // 3. Resize (50%)
         btnResize.setOnClickListener(v -> {
             if (checkBitmap()) applyResize();
         });
 
-        // 4. Merge (Watermark)
-        btnMerge.setOnClickListener(v -> {
-            if (checkBitmap()) applyMerge();
+        btnCrop.setOnClickListener(v -> {
+            if (checkBitmap()) applyCrop();
         });
 
-        // 5. Reset
         btnReset.setOnClickListener(v -> {
             if (originalBitmap != null) {
                 Bitmap.Config config = originalBitmap.getConfig();
                 if (config == null) config = Bitmap.Config.ARGB_8888;
-
                 currentBitmap = originalBitmap.copy(config, true);
                 imageView.setImageBitmap(currentBitmap);
                 updateInfo();
@@ -117,16 +109,20 @@ public class MainActivity extends AppCompatActivity {
                 }
             });
 
+    private void updateInfo() {
+        if (currentBitmap != null) {
+            txtInfo.setText("Resolution: " + currentBitmap.getWidth() + " x " + currentBitmap.getHeight() + " px");
+        }
+    }
+
     private void applyGrayscale() {
         Bitmap grayBitmap = Bitmap.createBitmap(currentBitmap.getWidth(), currentBitmap.getHeight(), Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(grayBitmap);
         Paint paint = new Paint();
-
         ColorMatrix colorMatrix = new ColorMatrix();
         colorMatrix.setSaturation(0);
         ColorMatrixColorFilter filter = new ColorMatrixColorFilter(colorMatrix);
         paint.setColorFilter(filter);
-
         canvas.drawBitmap(currentBitmap, 0, 0, paint);
         currentBitmap = grayBitmap;
         imageView.setImageBitmap(currentBitmap);
@@ -136,51 +132,26 @@ public class MainActivity extends AppCompatActivity {
     private void applyResize() {
         int newWidth = currentBitmap.getWidth() / 2;
         int newHeight = currentBitmap.getHeight() / 2;
-
-        if (newWidth > 0 && newHeight > 0) {
+        if (newWidth > 10 && newHeight > 10) {
             currentBitmap = Bitmap.createScaledBitmap(currentBitmap, newWidth, newHeight, false);
             imageView.setImageBitmap(currentBitmap);
             updateInfo();
             showMsg("Image Resized to 50%");
+        } else {
+            showMsg("Image too small to resize further");
         }
     }
 
-    private void applyMerge() {
-        Bitmap.Config config = currentBitmap.getConfig();
-        if (config == null) config = Bitmap.Config.ARGB_8888;
-
-        Bitmap mergedBitmap = Bitmap.createBitmap(currentBitmap.getWidth(), currentBitmap.getHeight(), config);
-        Canvas canvas = new Canvas(mergedBitmap);
-
-        canvas.drawBitmap(currentBitmap, 0, 0, null);
-
-        // Use standard Android Icon for watermark to avoid crashes
-        Bitmap watermark = BitmapFactory.decodeResource(getResources(), R.mipmap.ic_launcher);
-
-        int w = currentBitmap.getWidth() / 6; // Smaller watermark
-        int h = w;
-
-        if (w > 0 && h > 0) {
-            Bitmap scaledWatermark = Bitmap.createScaledBitmap(watermark, w, h, false);
-            float left = currentBitmap.getWidth() - w - 40;
-            float top = currentBitmap.getHeight() - h - 40;
-
-            // Add slight transparency to watermark
-            Paint paint = new Paint();
-            paint.setAlpha(150); // 0-255
-
-            canvas.drawBitmap(scaledWatermark, left, top, paint);
-
-            currentBitmap = mergedBitmap;
-            imageView.setImageBitmap(currentBitmap);
-            showMsg("Watermark Added");
-        }
-    }
-
-    private void updateInfo() {
-        if (currentBitmap != null) {
-            String info = "Resolution: " + currentBitmap.getWidth() + " x " + currentBitmap.getHeight() + " px";
-            txtInfo.setText(info);
-        }
+    private void applyCrop() {
+        int width = currentBitmap.getWidth();
+        int height = currentBitmap.getHeight();
+        int newWidth = width / 2;
+        int newHeight = height / 2;
+        int startX = (width - newWidth) / 2;
+        int startY = (height - newHeight) / 2;
+        currentBitmap = Bitmap.createBitmap(currentBitmap, startX, startY, newWidth, newHeight);
+        imageView.setImageBitmap(currentBitmap);
+        updateInfo();
+        showMsg("Center Crop Applied");
     }
 }

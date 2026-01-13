@@ -4,13 +4,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/studio_bg">
+    android:background="@color/studio_bg"
+    android:fitsSystemWindows="true">
+    <!-- ^ THIS LINE FIXES THE OVERLAP ISSUE -->
 
-    <!-- TOP APP BAR -->
+    <!-- TOP TOOLBAR -->
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="64dp"
         android:background="@color/studio_surface"
         android:gravity="center_vertical"
         android:paddingHorizontal="16dp"
@@ -25,18 +27,20 @@
             android:textSize="20sp"
             android:textStyle="bold" />
 
-        <!-- Reset/Undo Button -->
+        <!-- Reset Button -->
         <ImageButton
             android:id="@+id/btnReset"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@android:drawable/ic_menu_revert"
             app:tint="@color/accent_red"
-            android:contentDescription="Reset" />
+            android:contentDescription="Reset"
+            android:padding="10dp"
+            android:scaleType="fitCenter"/>
     </LinearLayout>
 
-    <!-- IMAGE AREA (Centered) -->
+    <!-- MAIN IMAGE PREVIEW -->
     <ImageView
         android:id="@+id/imageView"
         android:layout_width="0dp"
@@ -45,38 +49,41 @@
         android:src="@android:drawable/ic_menu_gallery"
         android:scaleType="fitCenter"
         app:layout_constraintTop_toBottomOf="@id/topBar"
-        app:layout_constraintBottom_toTopOf="@id/bottomTools"
+        app:layout_constraintBottom_toTopOf="@id/txtInfo"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
+    <!-- IMAGE INFO TEXT -->
     <TextView
         android:id="@+id/txtInfo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Tap 'Gallery' to start editing"
+        android:text="Open Gallery to Start"
         android:textColor="@color/text_grey"
-        android:layout_marginBottom="10dp"
+        android:layout_marginBottom="16dp"
         app:layout_constraintBottom_toTopOf="@id/bottomTools"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- BOTTOM TOOLBAR (Scrollable) -->
+    <!-- BOTTOM TOOLS SCROLLVIEW -->
+    <!-- Added paddingBottom to lift buttons up from navigation bar -->
     <HorizontalScrollView
         android:id="@+id/bottomTools"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/studio_surface"
         android:scrollbars="none"
-        android:paddingVertical="10dp"
+        android:paddingVertical="12dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
+            android:gravity="center_vertical"
             android:paddingHorizontal="10dp">
 
-            <!-- Tool 1: Gallery -->
+            <!-- 1. GALLERY -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPick"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
@@ -84,13 +91,16 @@
                 android:layout_height="wrap_content"
                 android:text="Gallery"
                 android:textColor="@color/text_white"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 app:icon="@android:drawable/ic_menu_gallery"
                 app:iconTint="@color/text_white"
                 app:iconGravity="textTop"
-                android:layout_marginEnd="10dp"/>
+                app:iconSize="24dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:layout_marginEnd="4dp"/>
 
-            <!-- Tool 2: Filter -->
+            <!-- 2. FILTER -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnFilter"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
@@ -98,39 +108,48 @@
                 android:layout_height="wrap_content"
                 android:text="B&amp;W Filter"
                 android:textColor="@color/accent_blue"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 app:icon="@android:drawable/ic_menu_view"
                 app:iconTint="@color/accent_blue"
                 app:iconGravity="textTop"
-                android:layout_marginEnd="10dp"/>
+                app:iconSize="24dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:layout_marginEnd="4dp"/>
 
-            <!-- Tool 3: Resize -->
+            <!-- 3. RESIZE -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnResize"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Resize 50%"
+                android:text="Resize"
                 android:textColor="@color/accent_blue"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 app:icon="@android:drawable/ic_menu_crop"
                 app:iconTint="@color/accent_blue"
                 app:iconGravity="textTop"
-                android:layout_marginEnd="10dp"/>
+                app:iconSize="24dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:layout_marginEnd="4dp"/>
 
-            <!-- Tool 4: Watermark -->
+            <!-- 4. CROP -->
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnMerge"
+                android:id="@+id/btnCrop"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Watermark"
+                android:text="Center Crop"
                 android:textColor="@color/accent_blue"
-                android:textSize="12sp"
-                app:icon="@android:drawable/ic_menu_edit"
+                android:textSize="11sp"
+                app:icon="@android:drawable/ic_menu_zoom"
                 app:iconTint="@color/accent_blue"
                 app:iconGravity="textTop"
-                android:layout_marginEnd="10dp"/>
+                app:iconSize="24dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:layout_marginEnd="4dp"/>
 
         </LinearLayout>
     </HorizontalScrollView>

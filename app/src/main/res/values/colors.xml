@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="studio_bg">#121212</color>       <!-- Deep Black -->
-    <color name="studio_surface">#1E1E1E</color>  <!-- Dark Grey Toolbar -->
-    <color name="accent_blue">#82B1FF</color>     <!-- Soft Blue for actions -->
-    <color name="accent_red">#FF8A80</color>      <!-- Soft Red for Reset -->
+    <!-- Professional Dark Editor Colors -->
+    <color name="studio_bg">#121212</color>       <!-- Deep Black Background -->
+    <color name="studio_surface">#1F1F1F</color>  <!-- Dark Grey Toolbar -->
+    <color name="accent_blue">#82B1FF</color>     <!-- Actions -->
+    <color name="accent_red">#FF8A80</color>      <!-- Reset -->
     <color name="text_white">#FFFFFF</color>
     <color name="text_grey">#B0B0B0</color>
     <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
 </resources>
